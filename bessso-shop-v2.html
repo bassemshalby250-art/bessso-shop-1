@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bessso shop | وجهتك الأولى لعالم البلايستيشن</title>
+    <style>
+        :root {
+            --bg-dark: #060913;
+            --bg-card: #0f1626;
+            --bg-card-hover: #162038;
+            --ps-blue: #0070d1;
+            --ps-glow: #00d2ff;
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+            --accent-green: #25D366;
+            --accent-red: #ff3b5c;
+            --gold: #fbbf24;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        header {
+            background: rgba(6, 9, 19, 0.92);
+            backdrop-filter: blur(14px);
+            padding: 14px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(0, 210, 255, 0.2);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        .logo {
+            font-size: 1.7rem;
+            font-weight: 900;
+            color: var(--text-main);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .logo span {
+            background: linear-gradient(90deg, var(--ps-blue), var(--ps-glow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .icon-btn {
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: white;
+            padding: 9px 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .icon-btn:hover {
+            border-color: var(--ps-glow);
+            box-shadow: 0 0 15px rgba(0, 210, 255, 0.35);
+            transform: translateY(-2px);
+        }
+
+        .badge {
+            background: linear-gradient(135deg, var(--ps-blue), var(--ps-glow));
+            color: #000;
+            font-size: 0.78rem;
+            padding: 2px 7px;
+            border-radius: 50%;
+            font-weight: 900;
+        }
+
+        /* Hero Banner */
+        .hero {
+            position: relative;
+            background: linear-gradient(120deg, rgba(6,9,19,0.94) 30%, rgba(0,112,209,0.45) 100%),
+                        url('https://commons.wikimedia.org/wiki/Special:FilePath/PlayStation_5_and_DualSense.jpg?width=1200') center/cover no-repeat;
+            padding: 75px 5%;
+            text-align: center;
+            border-bottom: 2px solid var(--ps-blue);
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(0, 210, 255, 0.15);
+            border: 1px solid var(--ps-glow);
+            color: var(--ps-glow);
+            padding: 5px 16px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-size: 2.7rem;
+            font-weight: 900;
+            margin-bottom: 14px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.8);
+        }
+
+        .hero p {
+            color: #cbd5e1;
+            font-size: 1.15rem;
+            max-width: 680px;
+            margin: 0 auto 25px;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .stat-pill {
+            background: rgba(15, 22, 38, 0.85);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 8px 18px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            color: #e2e8f0;
+        }
+
+        /* Controls */
+        .controls {
+            padding: 30px 5% 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .filter-btns {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: var(--bg-card);
+            color: var(--text-muted);
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 9px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 700;
+            font-size: 0.92rem;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: linear-gradient(90deg, var(--ps-blue), var(--ps-glow));
+            color: #050811;
+            border-color: transparent;
+            box-shadow: 0 4px 15px rgba(0, 210, 255, 0.35);
+        }
+
+        .search-box {
+            padding: 11px 18px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.15);
+            background: var(--bg-card);
+            color: white;
+            width: 300px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .search-box:focus {
+            border-color: var(--ps-glow);
+            box-shadow: 0 0 12px rgba(0, 210, 255, 0.25);
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+            gap: 26px;
+            padding: 15px 5% 70px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.07);
+            transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.35s ease, border-color 0.35s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 16px 35px rgba(0, 112, 209, 0.4);
+            border-color: var(--ps-glow);
+            background: var(--bg-card-hover);
+        }
+
+        .card-img-wrap {
+            width: 100%;
+            height: 215px;
+            overflow: hidden;
+            position: relative;
+            background: #0a0f1d;
+        }
+
+        .card-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.55s ease, filter 0.4s ease;
+        }
+
+        .card:hover .card-img-wrap img {
+            transform: scale(1.12);
+            filter: brightness(1.08);
+        }
+
+        .img-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(15, 22, 38, 0.95) 0%, rgba(15, 22, 38, 0.1) 55%, transparent 100%);
+            pointer-events: none;
+        }
+
+        .platform-badge {
+            position: absolute;
+            bottom: 10px;
+            right: 12px;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #fff;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 6px;
+            z-index: 2;
+        }
+
+        .fav-btn {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(6, 9, 19, 0.8);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.15);
+            color: white;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.15rem;
+            transition: 0.3s;
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .fav-btn:hover {
+            transform: scale(1.15);
+            border-color: var(--accent-red);
+        }
+
+        .fav-btn.active {
+            color: var(--accent-red);
+            background: rgba(255, 59, 92, 0.15);
+            border-color: var(--accent-red);
+        }
+
+        .category-tag {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: linear-gradient(90deg, var(--ps-blue), #00509d);
+            font-size: 0.75rem;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            z-index: 2;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+        }
+
+        .card-body {
+            padding: 18px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+            color: #f8fafc;
+        }
+
+        .card-caption {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+            line-height: 1.45;
+        }
+
+        .card-footer {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-price {
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: var(--ps-glow);
+        }
+
+        .old-price {
+            font-size: 0.85rem;
+            color: #64748b;
+            text-decoration: line-through;
+        }
+
+        .add-cart-btn {
+            width: 100%;
+            padding: 11px;
+            background: linear-gradient(90deg, var(--ps-blue), #005bb5);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .add-cart-btn:hover {
+            background: linear-gradient(90deg, var(--ps-glow), var(--ps-blue));
+            color: #050811;
+            box-shadow: 0 5px 18px rgba(0, 210, 255, 0.45);
+        }
+
+        /* Side Drawers */
+        .drawer {
+            position: fixed;
+            top: 0;
+            left: -420px;
+            width: 370px;
+            max-width: 92vw;
+            height: 100vh;
+            background: var(--bg-card);
+            z-index: 1000;
+            padding: 22px;
+            transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            border-right: 2px solid var(--ps-glow);
+            box-shadow: 10px 0 40px rgba(0,0,0,0.8);
+        }
+
+        .drawer.open {
+            left: 0;
+        }
+
+        .drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .close-drawer {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.6rem;
+            cursor: pointer;
+        }
+
+        .drawer-items {
+            flex-grow: 1;
+            overflow-y: auto;
+            margin: 15px 0;
+        }
+
+        .drawer-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-dark);
+            padding: 10px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .drawer-item img {
+            width: 56px;
+            height: 56px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 6px;
+        }
+
+        .qty-btn {
+            background: var(--ps-blue);
+            border: none;
+            color: white;
+            width: 26px;
+            height: 26px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(5px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 15px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-box {
+            background: var(--bg-card);
+            width: 100%;
+            max-width: 460px;
+            border-radius: 18px;
+            padding: 25px;
+            border: 1px solid var(--ps-glow);
+            max-height: 92vh;
+            overflow-y: auto;
+        }
+
+        .payment-box {
+            background: var(--bg-dark);
+            padding: 15px;
+            border-radius: 14px;
+            text-align: center;
+            margin: 15px 0;
+            border: 1px dashed var(--ps-glow);
+        }
+
+        .qr-svg-wrap {
+            width: 140px;
+            height: 140px;
+            border-radius: 12px;
+            margin: 10px auto;
+            background: white;
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 11px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.15);
+            background: var(--bg-dark);
+            color: white;
+            outline: none;
+        }
+
+        /* Receipt */
+        .receipt {
+            background: #ffffff;
+            color: #111;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+
+        .receipt h3 {
+            text-align: center;
+            border-bottom: 2px dashed #ccc;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+            color: var(--ps-blue);
+        }
+
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+        }
+
+        .whatsapp-btn {
+            background: var(--accent-green);
+            color: white;
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Chatbot */
+        .chat-toggler {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--ps-blue), var(--ps-glow));
+            color: #050811;
+            border: none;
+            font-size: 1.7rem;
+            cursor: pointer;
+            box-shadow: 0 6px 25px rgba(0, 210, 255, 0.5);
+            z-index: 1500;
+            transition: 0.3s;
+        }
+
+        .chat-toggler:hover {
+            transform: scale(1.1);
+        }
+
+        .chat-window {
+            position: fixed;
+            bottom: 95px;
+            right: 22px;
+            width: 330px;
+            max-width: calc(100vw - 44px);
+            background: var(--bg-card);
+            border-radius: 18px;
+            border: 1px solid var(--ps-glow);
+            overflow: hidden;
+            display: none;
+            flex-direction: column;
+            z-index: 1500;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.7);
+        }
+
+        .chat-window.open {
+            display: flex;
+        }
+
+        .chat-header {
+            background: linear-gradient(90deg, var(--ps-blue), #00509d);
+            padding: 13px 16px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .chat-messages {
+            height: 240px;
+            padding: 12px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .msg {
+            padding: 9px 13px;
+            border-radius: 12px;
+            max-width: 85%;
+            line-height: 1.4;
+        }
+
+        .msg.bot {
+            background: var(--bg-dark);
+            align-self: flex-start;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .msg.user {
+            background: var(--ps-blue);
+            align-self: flex-end;
+        }
+
+        .quick-replies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            padding: 8px;
+            background: rgba(0,0,0,0.25);
+        }
+
+        .quick-replies button {
+            background: var(--bg-dark);
+            color: var(--ps-glow);
+            border: 1px solid var(--ps-blue);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            cursor: pointer;
+        }
+
+        .chat-input-area {
+            display: flex;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .chat-input-area input {
+            flex-grow: 1;
+            padding: 11px;
+            background: var(--bg-dark);
+            border: none;
+            color: white;
+            outline: none;
+        }
+
+        .chat-input-area button {
+            background: var(--ps-blue);
+            color: white;
+            border: none;
+            padding: 0 16px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 1.85rem; }
+            .search-box { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">🎮 <span>bessso</span> shop</a>
+        <div class="nav-actions">
+            <button class="icon-btn" onclick="toggleDrawer('favDrawer')">
+                ❤️ <span class="badge" id="favCount">0</span>
+            </button>
+            <button class="icon-btn" onclick="toggleDrawer('cartDrawer')">
+                🛒 <span class="badge" id="cartCount">0</span>
+            </button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-tag">🔥 عروض الجيمرز الأقوى في مصر</div>
+        <h1>ارتقِ بتجربة اللعب مع bessso shop</h1>
+        <p>من شوارع لوس سانتوس في GTA V إلى ملاعب EA FC 25 وأقوى أجهزة PlayStation 5 الأصلية — كل ما تحتاجه في مكان واحد وبضمان حقيقي.</p>
+        <div class="hero-stats">
+            <div class="stat-pill">⚡ تسليم فوري للأكواد والحسابات</div>
+            <div class="stat-pill">🚚 شحن سريع لجميع المحافظات</div>
+            <div class="stat-pill">💳 دفع آمن فودافون كاش وإنستاباي</div>
+        </div>
+    </section>
+
+    <div class="controls">
+        <div class="filter-btns">
+            <button class="filter-btn active" onclick="filterProducts('all', this)">الكل (12)</button>
+            <button class="filter-btn" onclick="filterProducts('جاتا', this)">سلسلة GTA 🚗</button>
+            <button class="filter-btn" onclick="filterProducts('ألعاب', this)">ألعاب PS4 / PS5 🎮</button>
+            <button class="filter-btn" onclick="filterProducts('أجهزة', this)">أجهزة وإكسسوارات 🕹️</button>
+        </div>
+        <input type="text" class="search-box" id="searchInput" placeholder="ابحث عن لعبة أو جهاز (مثال: GTA, PS5, فيفا)..." onkeyup="searchProducts()">
+    </div>
+
+    <div class="products-grid" id="productsGrid"></div>
+
+    <!-- Wishlist Drawer -->
+    <div class="drawer" id="favDrawer">
+        <div class="drawer-header">
+            <h3>❤️ قائمة المفضلة</h3>
+            <button class="close-drawer" onclick="toggleDrawer('favDrawer')">×</button>
+        </div>
+        <div class="drawer-items" id="wishlistItems"></div>
+    </div>
+
+    <!-- Cart Drawer -->
+    <div class="drawer" id="cartDrawer">
+        <div class="drawer-header">
+            <h3>🛒 سلة المشتريات</h3>
+            <button class="close-drawer" onclick="toggleDrawer('cartDrawer')">×</button>
+        </div>
+        <div class="drawer-items" id="cartItems"></div>
+        <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:12px; font-size:1.15rem; font-weight:bold;">
+                <span>الإجمالي:</span>
+                <span id="cartTotal" style="color:var(--ps-glow);">0 ج.م</span>
+            </div>
+            <button class="add-cart-btn" onclick="openCheckout()">إتمام الشراء والدفع 💳</button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal-overlay" id="checkoutModal">
+        <div class="modal-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <h3>إتمام الدفع وإصدار الإيصال</h3>
+                <button class="close-drawer" onclick="closeCheckout()">×</button>
+            </div>
+
+            <div id="checkoutFormSection">
+                <div class="payment-box">
+                    <p style="font-size:0.9rem; color:#e2e8f0;">امسح الـ QR Code أو حوّل على الرقم التالي:</p>
+                    <h2 style="color:var(--ps-glow); margin:6px 0; letter-spacing:1px;">01127925499</h2>
+                    <div class="qr-svg-wrap" title="QR Code للدفع: 01127925499">
+                        <svg viewBox="0 0 100 100" width="120" height="120">
+                            <rect width="100" height="100" fill="#fff"/>
+                            <rect x="10" y="10" width="25" height="25" fill="#000"/>
+                            <rect x="14" y="14" width="17" height="17" fill="#fff"/>
+                            <rect x="18" y="18" width="9" height="9" fill="#000"/>
+                            <rect x="65" y="10" width="25" height="25" fill="#000"/>
+                            <rect x="69" y="14" width="17" height="17" fill="#fff"/>
+                            <rect x="73" y="18" width="9" height="9" fill="#000"/>
+                            <rect x="10" y="65" width="25" height="25" fill="#000"/>
+                            <rect x="14" y="69" width="17" height="17" fill="#fff"/>
+                            <rect x="18" y="73" width="9" height="9" fill="#000"/>
+                            <rect x="42" y="12" width="6" height="6" fill="#000"/>
+                            <rect x="52" y="18" width="6" height="12" fill="#000"/>
+                            <rect x="42" y="32" width="16" height="6" fill="#000"/>
+                            <rect x="12" y="42" width="12" height="6" fill="#000"/>
+                            <rect x="30" y="45" width="10" height="10" fill="#0070d1"/>
+                            <rect x="45" y="45" width="10" height="10" fill="#000"/>
+                            <rect x="62" y="42" width="14" height="6" fill="#000"/>
+                            <rect x="82" y="48" width="8" height="14" fill="#000"/>
+                            <rect x="42" y="65" width="8" height="14" fill="#000"/>
+                            <rect x="56" y="72" width="14" height="6" fill="#000"/>
+                            <rect x="76" y="68" width="14" height="18" fill="#000"/>
+                            <rect x="45" y="84" width="22" height="6" fill="#000"/>
+                        </svg>
+                    </div>
+                    <small style="color:var(--text-muted);">(فودافون كاش / إنستاباي)</small>
+                </div>
+
+                <div class="form-group">
+                    <label>اسم العميل بالكامل:</label>
+                    <input type="text" id="custName" placeholder="أدخل اسمك هنا">
+                </div>
+                <div class="form-group">
+                    <label>رقم هاتفك (الواتساب):</label>
+                    <input type="tel" id="custPhone" placeholder="01xxxxxxxxx">
+                </div>
+                <div class="form-group">
+                    <label>طريقة الدفع:</label>
+                    <select id="payMethod">
+                        <option value="فودافون كاش (01127925499)">فودافون كاش (01127925499)</option>
+                        <option value="إنستاباي InstaPay">إنستاباي InstaPay</option>
+                        <option value="دفع عند الاستلام">دفع عند الاستلام</option>
+                    </select>
+                </div>
+
+                <button class="add-cart-btn" onclick="generateReceipt()">تأكيد الطلب وإصدار الإيصال 📄</button>
+            </div>
+
+            <div id="receiptSection" style="display:none;">
+                <div class="receipt" id="receiptContent"></div>
+                <button class="whatsapp-btn" onclick="sendToWhatsApp()">
+                    إرسال الإيصال عبر واتساب المتجر 📲
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot -->
+    <button class="chat-toggler" onclick="toggleChat()">💬</button>
+    <div class="chat-window" id="chatWindow">
+        <div class="chat-header">
+            <span>🤖 مساعد bessso shop</span>
+            <button style="background:none; border:none; color:white; cursor:pointer; font-size:1.2rem;" onclick="toggleChat()">×</button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="msg bot">أهلاً بك في <b>bessso shop</b>! 🎮 كيف يمكنني مساعدتك اليوم؟</div>
+        </div>
+        <div class="quick-replies">
+            <button onclick="botReply('طرق الدفع')">طرق الدفع 💳</button>
+            <button onclick="botReply('سعر جاتا')">سعر GTA V 🚗</button>
+            <button onclick="botReply('رقم الواتساب')">رقم التواصل 📞</button>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="اكتب سؤالك هنا..." onkeypress="if(event.key==='Enter') sendUserMsg()">
+            <button onclick="sendUserMsg()">إرسال</button>
+        </div>
+    </div>
+
+    <script>
+        // 12 منتج بصور حقيقية وكابشن احترافي وأسعار السوق المصري
+        const products = [
+            {
+                id: 1,
+                name: "Grand Theft Auto V (GTA V)",
+                category: "جاتا",
+                platform: "PS5 / PS4",
+                caption: "عِش مغامرات لوس سانتوس الكاملة مع طور القصة و GTA Online بأعلى دقة.",
+                price: 1350,
+                oldPrice: 1650,
+                img: "https://commons.wikimedia.org/wiki/Special:FilePath/Game-_GTA_V_Midnight_Launch_-_15.jpg?width=600"
+            },
+            {
+                id: 2,
+                name: "GTA: The Trilogy – Definitive Edition",
+                category: "جاتا",
+                platform: "PS4 / PS5",
+                caption: "ثلاثية الجيل الذهبي (San Andreas و Vice City و GTA III) برسومات محسّنة.",
+                price: 1450,
+                oldPrice: 1800,
+                img: "https://commons.wikimedia.org/wiki/Special:FilePath/GTA_V_mod_Ocelot_Elena.jpg?width=600"
+            },
+            {
+                id: 3,
+                name: "جهاز PlayStation 5 Slim (نسخة الأقراص)",
+                category: "أجهزة",
+                platform: "PS5 1TB",
+                caption: "أحدث إصدار من سوني بسعة 1 تيرابايت وسرعة فائقة مع ذراع DualSense أصلية.",
+                price: 27500,
+                oldPrice: 30000,
+                img: "https://commons.wikimedia.org/wiki/Special:FilePath/PlayStation_5_and_DualSense.jpg?width=600"
+            },
+            {
+                id: 4,
+                name: "EA Sports FC 25 (فيفا 25)",
+                category: "ألعاب",
+                platform: "PS5 / PS4",
+                caption: "استمتع بوضع Rush الجديد وبطولات الأندية والمنتخبات بأحدث انتقالات الموسم.",
+                price: 2600,
+                oldPrice: 3100,
+                img: "https://commons.wikimedia.org/wiki/Special:FilePath/Immagine_Playstation_5.jpg?width=600"
+            },
+            {
+                id: 5,
+                name: "ذراع تحكم DualSense Wireless أصلية",
+                category: "أجهزة",
+                platform: "PS5 / PC",
+                caption: "استشعر كل حركة واهتزاز في اللعب بفضل تقنية Haptic Feedback والأزرار التكيفية.",
+                price: 3800,
+                oldPrice: 4300,
+                img: "https://commons.wikimedia.org/wiki/Special:FilePath/Playstation_Dualsense_controller.jpg?width=600"
+            },
+            {
+                id: 6,
+                name: "Marvel's Spider-Man 2",
+                category: "ألعاب",
+                platform: "PS5 حصري",
+                caption: "تأرجح بين ناطحات سحاب نيويورك بشخصيتي بيتر باركر ومايلز موراليس في مواجهة فينوم.",
+                price: 2450,
+                oldPrice: 2900,
+                img: "https://commons.wikimedia.org/wiki/Special:FilePath/Playstation_5_base_edition_with_controller_(original).jpg?width=600"
+            },
+            {
+                id: 7,
+                name: "Red Dead Redemption 2",
+                category: "ألعاب",
+                platform: "PS4 / PS5",
+                caption: "ملحمة الغرب الأمريكي المفتوح من شركة Rockstar Games بتفاصيل سينمائية مذهلة.",
+                price: 1250,
+                oldPrice: 1550,
+                img: "https://commons.wikimedia.org/wiki/Special:FilePath/Sony-PlayStation-4-PS4-wDualShock-4.jpg?width=600"
+            },
+            {
+                id: 8,
+                name: "God of War Ragnarök",
+                category: "ألعاب",
+                platform: "PS5 / PS4",
+                caption: "انطلق مع كريتوس وأتريوس في رحلة أسطورية عبر العوالم التسعة لمواجهة راغناروك.",
+                price: 2300,
+                oldPrice: 2750,
+                img: "https://commons.wikimedia.org/wiki/Special:FilePath/DualSense_Edge_Controller.jpg?width=600"
+            },
+            {
+                id: 9,
+                name: "Call of Duty: Black Ops 6",
+                category: "ألعاب",
+                platform: "PS5 / PS4",
+                caption: "أقوى تجربة تصويب وأكشن جماعي مع طور الزومبي الشهير وحركة Omnimovement.",
+                price: 2850,
+                oldPrice: 3300,
+                img: "https://commons.wikimedia.org/wiki/Special:FilePath/Playstation_5_DualSense_controller_in_Midnight_Black,_2026-02-07_(detail_of_joysticks).jpg?width=600"
+            },
+            {
+                id: 10,
+                name: "جهاز PlayStation 4 Slim 1TB مستعمل كالجديد",
+                category: "أجهزة",
+                platform: "PS4 1TB",
+                caption: "حالة ممتازة بضمان المتجر مع ذراع تحكم أصلية وكابلات كاملة وجاهز للتحميل.",
+                price: 12500,
+                oldPrice: 14000,
+                img: "https://commons.wikimedia.org/wiki/Special:FilePath/PlayStation_4_Slim_8504.jpg?width=600"
+            },
+            {
+                id: 11,
+                name: "بطاقة شحن PlayStation Store 50$",
+                category: "ألعاب",
+                platform: "حساب أمريكي",
+                caption: "كود رقمي أصلي يُرسل فوراً على الواتساب لشراء الألعاب والإضافات واشتراكات بلس.",
+                price: 2550,
+                oldPrice: 2750,
+                img: "https://commons.wikimedia.org/wiki/Special:FilePath/PS5_DualSense-Controller_Astro_Bot.JPG?width=600"
+            },
+            {
+                id: 12,
+                name: "باقة GTA Online Shark Card (8,000,000$)",
+                category: "جاتا",
+                platform: "PS5 / PS4",
+                caption: "اشحن رصيدك داخل أونلاين جاتا فوراً واشترِ أفخم السيارات والعقارات والطائرات.",
+                price: 1600,
+                oldPrice: 1950,
+                img: "https://commons.wikimedia.org/wiki/Special:FilePath/SadCityRP.jpg?width=600"
+            }
+        ];
+
+        let cart = JSON.parse(localStorage.getItem('bessso_cart')) || [];
+        let wishlist = JSON.parse(localStorage.getItem('bessso_fav')) || [];
+        let currentReceiptText = "";
+
+        function renderProducts(list) {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = '';
+            list.forEach(p => {
+                const isFav = wishlist.includes(p.id);
+                grid.innerHTML += `
+                    <div class="card">
+                        <div class="card-img-wrap">
+                            <span class="category-tag">${p.category}</span>
+                            <button class="fav-btn ${isFav ? 'active' : ''}" onclick="toggleFav(${p.id})" title="أضف للمفضلة">♥</button>
+                            <img src="${p.img}" alt="${p.name}" loading="lazy">
+                            <div class="img-overlay"></div>
+                            <span class="platform-badge">${p.platform}</span>
+                        </div>
+                        <div class="card-body">
+                            <div>
+                                <h3 class="card-title">${p.name}</h3>
+                                <p class="card-caption">${p.caption}</p>
+                            </div>
+                            <div class="card-footer">
+                                <div class="price-row">
+                                    <div class="card-price">${p.price.toLocaleString()} ج.م</div>
+                                    <div class="old-price">${p.oldPrice.toLocaleString()} ج.م</div>
+                                </div>
+                                <button class="add-cart-btn" onclick="addToCart(${p.id})">أضف إلى السلة 🛒</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function filterProducts(cat, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const filtered = cat === 'all' ? products : products.filter(p => p.category === cat);
+            renderProducts(filtered);
+        }
+
+        function searchProducts() {
+            const q = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = products.filter(p =>
+                p.name.toLowerCase().includes(q) ||
+                p.caption.toLowerCase().includes(q) ||
+                p.category.toLowerCase().includes(q)
+            );
+            renderProducts(filtered);
+        }
+
+        function toggleFav(id) {
+            if (wishlist.includes(id)) {
+                wishlist = wishlist.filter(item => item !== id);
+            } else {
+                wishlist.push(id);
+            }
+            localStorage.setItem('bessso_fav', JSON.stringify(wishlist));
+            updateUI();
+            renderProducts(products);
+        }
+
+        function addToCart(id) {
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty++;
+            } else {
+                const prod = products.find(p => p.id === id);
+                cart.push({ ...prod, qty: 1 });
+            }
+            saveCart();
+            toggleDrawer('cartDrawer', true);
+        }
+
+        function changeQty(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.id !== id);
+            }
+            saveCart();
+        }
+
+        function saveCart() {
+            localStorage.setItem('bessso_cart', JSON.stringify(cart));
+            updateUI();
+        }
+
+        function updateUI() {
+            document.getElementById('favCount').innerText = wishlist.length;
+            document.getElementById('cartCount').innerText = cart.reduce((sum, i) => sum + i.qty, 0);
+
+            const favContainer = document.getElementById('wishlistItems');
+            favContainer.innerHTML = wishlist.length ? '' : '<p style="color:#94a3b8; text-align:center; margin-top:30px;">لا توجد منتجات في المفضلة حالياً.</p>';
+            wishlist.forEach(id => {
+                const p = products.find(prod => prod.id === id);
+                if (p) {
+                    favContainer.innerHTML += `
+                        <div class="drawer-item">
+                            <img src="${p.img}" alt="${p.name}">
+                            <div style="flex:1; margin:0 10px;">
+                                <div style="font-size:0.88rem; font-weight:bold;">${p.name}</div>
+                                <div style="color:var(--ps-glow); font-weight:bold;">${p.price.toLocaleString()} ج.م</div>
+                            </div>
+                            <button class="qty-btn" onclick="addToCart(${p.id})" title="نقل للسلة">+</button>
+                        </div>
+                    `;
+                }
+            });
+
+            const cartContainer = document.getElementById('cartItems');
+            cartContainer.innerHTML = cart.length ? '' : '<p style="color:#94a3b8; text-align:center; margin-top:30px;">سلة المشتريات فارغة.</p>';
+            let total = 0;
+            cart.forEach(item => {
+                total += item.price * item.qty;
+                cartContainer.innerHTML += `
+                    <div class="drawer-item">
+                        <img src="${item.img}" alt="${item.name}">
+                        <div style="flex:1; margin:0 10px;">
+                            <div style="font-size:0.85rem; font-weight:bold;">${item.name}</div>
+                            <div style="color:var(--ps-glow); font-weight:bold;">${(item.price * item.qty).toLocaleString()} ج.م</div>
+                            <div class="qty-controls">
+                                <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+                                <span>${item.qty}</span>
+                                <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            document.getElementById('cartTotal').innerText = total.toLocaleString() + " ج.م";
+        }
+
+        function toggleDrawer(id, forceOpen = false) {
+            const el = document.getElementById(id);
+            if (forceOpen) el.classList.add('open');
+            else el.classList.toggle('open');
+        }
+
+        function openCheckout() {
+            if (cart.length === 0) return alert("السلة فارغة! أضف منتجات أولاً.");
+            toggleDrawer('cartDrawer');
+            document.getElementById('checkoutFormSection').style.display = 'block';
+            document.getElementById('receiptSection').style.display = 'none';
+            document.getElementById('checkoutModal').classList.add('active');
+        }
+
+        function closeCheckout() {
+            document.getElementById('checkoutModal').classList.remove('active');
+        }
+
+        function generateReceipt() {
+            const name = document.getElementById('custName').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            const method = document.getElementById('payMethod').value;
+
+            if (!name || !phone) {
+                return alert("من فضلك أدخل اسمك ورقم هاتفك لإصدار الإيصال.");
+            }
+
+            const orderId = "BS-" + Math.floor(1000 + Math.random() * 9000);
+            const date = new Date().toLocaleString('ar-EG');
+            let total = 0;
+            let itemsHTML = '';
+            let itemsText = '';
+
+            cart.forEach(item => {
+                const sub = item.price * item.qty;
+                total += sub;
+                itemsHTML += `<div class="receipt-row"><span>${item.name} (×${item.qty})</span><span>${sub.toLocaleString()} ج.م</span></div>`;
+                itemsText += `- ${item.name} (الكمية: ${item.qty}) = ${sub.toLocaleString()} ج.م%0A`;
+            });
+
+            document.getElementById('receiptContent').innerHTML = `
+                <h3>🧾 إيصال طلب - bessso shop</h3>
+                <div class="receipt-row"><b>رقم الطلب:</b><span>${orderId}</span></div>
+                <div class="receipt-row"><b>التاريخ:</b><span>${date}</span></div>
+                <div class="receipt-row"><b>العميل:</b><span>${name}</span></div>
+                <div class="receipt-row"><b>رقم العميل:</b><span>${phone}</span></div>
+                <div class="receipt-row"><b>طريقة الدفع:</b><span>${method}</span></div>
+                <hr style="margin:10px 0; border:none; border-top:1px dashed #ccc;">
+                ${itemsHTML}
+                <hr style="margin:10px 0; border:none; border-top:1px dashed #ccc;">
+                <div class="receipt-row" style="font-size:1.1rem; font-weight:bold; color:#0070d1;">
+                    <span>الإجمالي المدفوع:</span><span>${total.toLocaleString()} ج.م</span>
+                </div>
+                <p style="text-align:center; font-size:0.8rem; color:#555; margin-top:10px;">
+                    يرجى إرسال صورة التحويل مع هذا الإيصال على واتساب 01127925499
+                </p>
+            `;
+
+            currentReceiptText = `*طلب جديد من متجر bessso shop* 🎮%0A` +
+                `--------------------------%0A` +
+                `*رقم الإيصال:* ${orderId}%0A` +
+                `*الاسم:* ${name}%0A` +
+                `*رقم العميل:* ${phone}%0A` +
+                `*طريقة الدفع:* ${method}%0A` +
+                `--------------------------%0A` +
+                `*المنتجات:*%0A${itemsText}` +
+                `--------------------------%0A` +
+                `*الإجمالي:* ${total.toLocaleString()} ج.م`;
+
+            document.getElementById('checkoutFormSection').style.display = 'none';
+            document.getElementById('receiptSection').style.display = 'block';
+        }
+
+        function sendToWhatsApp() {
+            const storePhone = "201127925499";
+            window.open(`https://wa.me/${storePhone}?text=${currentReceiptText}`, '_blank');
+        }
+
+        function toggleChat() {
+            document.getElementById('chatWindow').classList.toggle('open');
+        }
+
+        function sendUserMsg() {
+            const input = document.getElementById('chatInput');
+            const text = input.value.trim();
+            if (!text) return;
+            addMessage(text, 'user');
+            input.value = '';
+            setTimeout(() => botReply(text, true), 400);
+        }
+
+        function addMessage(text, sender) {
+            const box = document.getElementById('chatMessages');
+            box.innerHTML += `<div class="msg ${sender}">${text}</div>`;
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function botReply(query, fromInput = false) {
+            if (!fromInput) {
+                addMessage(query, 'user');
+            }
+
+            let reply = "شكراً لتواصلك مع bessso shop! يمكنك تصفح الألعاب أو مراسلتنا مباشرة على واتساب 01127925499.";
+            if (query.includes('دفع') || query.includes('كاش') || query.includes('تحويل')) {
+                reply = "الدفع متاح عبر فودافون كاش أو إنستاباي على رقم <b>01127925499</b> أو عبر مسح الـ QR Code عند إتمام الطلب.";
+            } else if (query.includes('جاتا') || query.includes('gta')) {
+                reply = "لدينا سلسلة <b>GTA</b> كاملة (GTA V بـ 1,350 ج.م، والثلاثية، وبطاقات شحن الأونلاين)! 🚗";
+            } else if (query.includes('واتس') || query.includes('رقم') || query.includes('تواصل')) {
+                reply = "رقم الواتساب الرسمي للمتجر هو: <b>01127925499</b> 📱";
+            } else if (query.includes('توصيل') || query.includes('شحن')) {
+                reply = "يتوفر شحن سريع لجميع المحافظات خلال 24 إلى 48 ساعة، والأكواد الرقمية تصل فوراً 🚚.";
+            }
+            setTimeout(() => addMessage(reply, 'bot'), fromInput ? 0 : 300);
+        }
+
+        renderProducts(products);
+        updateUI();
+    </script>
+</body>
+</html>
